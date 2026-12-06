@@ -189,7 +189,7 @@ LOAD_CONFIG_OVERRIDE_CASES: list[tuple[str, list[str], dict[str, Any]]] = [
     ("task_draft", ["execution.draft_task_if_missing=true"], {"execution.draft_task_if_missing": True}),
     ("task_only", ["execution.task_only=true"], {"execution.task_only": True}),
     ("agent_model", ["agent.model=gpt-5.2"], {"agent.model": "gpt-5.2"}),
-    ("reasoning_effort", ["agent.reasoning_effort=xhigh"], {"agent.reasoning_effort": "xhigh"}),
+    ("reasoning_effort", ["agent.name=claude", "agent.reasoning_effort=xhigh"], {"agent.reasoning_effort": "xhigh"}),
     (
         "codex_profile",
         ["agent.name=codex", "agent.profile=custom", "agent.model=custom-model"],

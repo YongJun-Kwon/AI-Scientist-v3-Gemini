@@ -18,6 +18,32 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
 </p>
 
+## Gemini / Vertex AI adaptation
+
+An independent adaptation of [SakanaAI/AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3), not affiliated with Sakana AI or Google. It adapts agent defaults for Gemini, adds Google Cloud Vertex AI Application Default Credentials support, and updates figure-generation and optional review backends.
+
+Automated checks passed on the source revision. An end-to-end cloud run is not claimed here. Before running, review the upstream safety notes, use an isolated environment and limited credentials, and set a cloud budget. No credentials, private experiment data, or run outputs are included.
+
+See [MODIFICATIONS.md](MODIFICATIONS.md) for the changed files and [LICENSE](LICENSE) for the Apache 2.0 license.
+
+### 원본(`SakanaAI/AI-Scientist-v3`) 대비 주요 차이점
+
+| 영역 | Sakana AI 원본 | 이 버전 | 주요 수정 파일 |
+|---|---|---|---|
+| **기본 연구·논문 에이전트** | `claude` (`claude-opus-5-5` / 기본값) | **`gemini` (`gemini-4-neon`, High)** | `configs/config.yaml`, `configs/pipeline_config.yaml` |
+| **Vertex AI ADC 지원 (6단계 전체)** | AI Studio `GEMINI_API_KEY`만 허용 | **Vertex AI ADC**(`GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `GOOGLE_GENAI_USE_VERTEXAI=true`, `~/.config/gcloud/application_default_credentials.json`)를 전 6단계(`task_drafting`~`paper`) 및 `agsci doctor`에서 지원. 기존 `GEMINI_API_KEY`도 최우선으로 그대로 호환 | `src/scripts/lib/container_agent.sh`, `src/scripts/variant_agent.sh`, `src/scripts/paper.sh`, `src/scripts/paper_edit.sh`, `src/agsci/doctor.py` |
+| **개념도 AI 리스타일 & 시각 감사 (`Autoillustrate` Phase 3·5·6)** | `OPENAI_API_KEY`/`GEMINI_API_KEY` 미제공 시 `--skip-enhance`로 생략, Gemini 모델은 `gemini-3.1-pro` / `nanobanana-pro` | **Vertex AI ADC 자동 지원** + 최신 모델 **`gemini-4-neon`(VLM 시각 감사)** 및 **`gemini-nano-banana-2.1`(AI 이미지 리스타일)** 등록 + `metrics.js` 비용 추적표 반영 (`Dockerfile` 빌드 시 패치 자동 적용) | `src/scripts/lib/concept_figure.sh`, `src/docker/agent-cli/Dockerfile`, `src/docker/agent-cli/autoillustrate_vertex_gemini.patch`, `src/prompts/paper*.md`, `src/agents/skills/generate-concept-figure/SKILL.md` |
+| **선택 `review` 단계 (외부 AI 심사)** | `OPENAI_API_KEY` + `gpt-5.6-terra` 전용 | **OpenAI `gpt-6.2-astra`**로 업그레이드(`n=1` 제거, 비용 추적표 갱신) + **`.env.review` 자동 격리 로드** + **멀티 백엔드 폴백**(1순위 `OPENAI_API_KEY` → 2순위 Vertex AI MaaS `openai/gpt-oss-120b-maas` 또는 `AIREVIEW_VERTEX_MODEL=claude-*` → 3순위 `GEMINI_API_KEY` `gemini-4-neon`) + 비용 장부 `source`/`model` 정확 기록 | `src/aireview.py`, `src/agsci/review.py`, `src/pipeline/review.py`, `src/investigation/final_ai_review.py`, `src/investigation/ai_review_cost.py` |
+| **기타 모델명 최신화** | `src/agents/pi/models.json`에 `gpt-5.6-sol` | `gpt-6.2-astra`로 갱신 | `src/agents/pi/models.json` |
+
+### 실행 시 참고 사항
+- **Linux 환경 권장 (macOS는 Linux VM 사용)**: 원본 코드의 봉인 평가(`host_eval.py`, `final_evaluation/runner.py`), `/tmp` 브로커(`broker_storage.py`), `/dev/shm` 소켓(`socket_runtime.py`)이 Linux 호스트를 전제합니다. macOS에서는 **Lima(rootful Docker) 등 Linux VM 내부**에서 실행해야 어블레이션·최종 평가가 `degraded` 없이 동작합니다.
+- **인증 파일 분리 예시** (`.env`와 `.env.review`는 `.gitignore`로 보호됩니다):
+  - `.env` (메인 6단계 + 개념도): `GOOGLE_CLOUD_PROJECT=...`, `GOOGLE_CLOUD_LOCATION=global`, `GOOGLE_GENAI_USE_VERTEXAI=true` (또는 AI Studio 복귀 시 `GEMINI_API_KEY=...` 한 줄로 교체)
+  - `.env.review` (선택, `review` 단계만 OpenAI `gpt-6.2-astra` 사용 시): `OPENAI_API_KEY=...` (파일이 없으면 `.env`의 Vertex AI/Gemini로 자동 폴백)
+
+---
+
 Agentic Scientist treats coding agents as AI scientists. Starting from a
 `task.md`, the agents propose ideas, run experiments, evaluate outcomes against
 the task rubric, and iterate toward stronger programs. The pipeline then runs

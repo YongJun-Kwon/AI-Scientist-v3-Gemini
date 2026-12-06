@@ -1,0 +1,42 @@
+# Modification notices
+
+This independent distribution modifies Sakana AI’s Apache-2.0 AI-Scientist-v3, upstream commit `f8ae47d`. The following files have been changed or added for Gemini/Vertex AI compatibility, supporting configurations, documentation, and tests:
+
+- `README.md`
+- `configs/config.yaml`
+- `configs/pipeline_config.yaml`
+- `src/agents/pi/models.json`
+- `src/agents/skills/generate-concept-figure/SKILL.md`
+- `src/agsci/doctor.py`
+- `src/agsci/review.py`
+- `src/aireview.py`
+- `src/docker/agent-cli/Dockerfile`
+- `src/docker/agent-cli/autoillustrate_vertex_gemini.patch`
+- `src/investigation/ai_review_cost.py`
+- `src/investigation/config_loader.py`
+- `src/investigation/final_ai_review.py`
+- `src/pipeline/cli.py`
+- `src/pipeline/config.py`
+- `src/pipeline/review.py`
+- `src/prompts/paper.md`
+- `src/prompts/paper_detailed_grouped.md`
+- `src/prompts/paper_edit.md`
+- `src/prompts/paper_edit_standalone.md`
+- `src/prompts/paper_standalone.md`
+- `src/scripts/lib/concept_figure.sh`
+- `src/scripts/lib/container_agent.sh`
+- `src/scripts/paper.sh`
+- `src/scripts/paper_edit.sh`
+- `src/scripts/variant_agent.sh`
+- `tests/final_evaluation/test_candidate_broker.py`
+- `tests/fixtures/pipeline_effective_config/expected.json`
+- `tests/investigation/test_investigation_cli.py`
+- `tests/investigation/test_investigation_cli_paper.py`
+- `tests/paper/test_aireview.py`
+- `tests/paper/test_paper_script_contracts.py`
+- `tests/pipeline/test_agsci_cli.py`
+- `tests/pipeline/test_pipeline_cli_dryrun.py`
+- `tests/pipeline/test_pipeline_config.py`
+- `tests/pipeline/test_pipeline_phases.py`
+- `tests/runtime/test_container_auth.py`
+- `tests/task_drafting/test_prompt_contract.py`

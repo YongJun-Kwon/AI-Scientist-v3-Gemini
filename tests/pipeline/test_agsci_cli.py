@@ -211,7 +211,7 @@ def test_doctor_resolved_run_reads_overrides_like_run_and_fails_on_bad_override(
     )
     payload = json.loads(capsys.readouterr().out)
     checks = {check["name"]: check for check in payload["checks"]}
-    assert checks["resolved run"]["detail"].startswith("agent=claude mode=container")
+    assert checks["resolved run"]["detail"].startswith("agent=gemini mode=container")
     assert "gpu_count=2" in checks["resolved run"]["detail"]
     assert checks["required gpus"]["status"] == "ok"
     assert checks["agent cli"]["status"] == "ok"
@@ -299,7 +299,7 @@ def test_doctor_requires_docker_for_a_native_runs_paper_phase(tmp_path, capsys) 
     assert checks["paper container"]["status"] == "ok"
     assert checks["docker daemon"]["status"] == "fail"  # the paper container needs a working daemon
     assert rc == 1
-    assert checks["resolved run"]["detail"].startswith("agent=claude mode=native (paper in Docker)")
+    assert checks["resolved run"]["detail"].startswith("agent=gemini mode=native (paper in Docker)")
     assert checks["env file"]["detail"] != "none configured"  # the paper container mounts .env
 
 

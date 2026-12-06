@@ -183,7 +183,7 @@ agent_provider_allowed_env_keys() {
       allowed_keys="CURSOR_API_KEY"
       ;;
     gemini)
-      allowed_keys="GEMINI_API_KEY GOOGLE_API_KEY"
+      allowed_keys="GEMINI_API_KEY GOOGLE_API_KEY GOOGLE_CLOUD_PROJECT GOOGLE_CLOUD_LOCATION GOOGLE_GENAI_USE_VERTEXAI"
       ;;
     pi|opencode)
       allowed_keys="PI_CODING_AGENT_PROVIDER PI_CODING_AGENT_MODEL PI_CODING_AGENT_MODELS"
@@ -231,7 +231,7 @@ agent_provider_allowed_env_keys() {
         openrouter) allowed_keys+=" OPENROUTER_API_KEY" ;;
         deepseek) allowed_keys+=" DEEPSEEK_API_KEY" ;;
         anthropic) allowed_keys+=" ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN" ;;
-        google) allowed_keys+=" GEMINI_API_KEY GOOGLE_API_KEY" ;;
+        google) allowed_keys+=" GEMINI_API_KEY GOOGLE_API_KEY GOOGLE_CLOUD_PROJECT GOOGLE_CLOUD_LOCATION GOOGLE_GENAI_USE_VERTEXAI" ;;
         moonshot) allowed_keys+=" MOONSHOT_API_KEY" ;;
         bedrock)
           allowed_keys+=" AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_BEARER_TOKEN_BEDROCK AWS_REGION AWS_DEFAULT_REGION AWS_REGION_NAME"
@@ -844,6 +844,7 @@ EOF
 .gemini/state.json
 .gemini/trustedFolders.json
 .gemini/installation_id
+.config/gcloud/application_default_credentials.json
 EOF
       ;;
     pi)

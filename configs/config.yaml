@@ -7,8 +7,8 @@ defaults:
 run_id: null
 
 agent:
-  name: claude
-  model: null
+  name: gemini
+  model: gemini-4-neon
   profile: null
   reasoning_effort: null
   pool: []

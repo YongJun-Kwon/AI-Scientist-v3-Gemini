@@ -1011,6 +1011,7 @@ CASES: dict[str, list[str]] = {
         "logging.verbose=true",
         "logging.heartbeat_seconds=5",
         "versioning.enabled=false",
+        "agent.name=claude",
         "agent.model='claude-opus-4-6[1m]'",
         "agent.reasoning_effort=high",
         "container.network=bridge",

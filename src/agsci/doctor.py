@@ -397,6 +397,25 @@ def check_selected_credentials(host: Host, cfg: PipelineConfig) -> CheckResult:
             "codex: no API key and no ~/.codex login",
             hint="run `codex login`, or set CODEX_API_KEY or OPENAI_API_KEY",
         )
+    if agent == "gemini":
+        vertex_vars = {"GOOGLE_CLOUD_PROJECT", "GOOGLE_APPLICATION_CREDENTIALS"}
+        vertex_available = {name for name in vertex_vars if host.environ.get(name)}
+        if env_file is not None and env_file.is_file():
+            vertex_available |= _dotenv_names(env_file) & vertex_vars
+        adc_path = (
+            Path(str(cfg.container.auth_root)).expanduser()
+            / ".config"
+            / "gcloud"
+            / "application_default_credentials.json"
+        )
+        if "GOOGLE_CLOUD_PROJECT" in vertex_available and (
+            adc_path.is_file() or "GOOGLE_APPLICATION_CREDENTIALS" in vertex_available
+        ):
+            return CheckResult(
+                "credentials",
+                OK,
+                f"gemini: Vertex AI ADC (GOOGLE_CLOUD_PROJECT + {adc_path})",
+            )
     if not names:
         return CheckResult(
             "credentials", WARN, f"{agent}: provider-dependent; verify its credentials manually"

@@ -453,9 +453,11 @@ concept_figure_auth_paths() {
     cursor) printf '%s\n' ".cursor/cli-config.json" ;;
     gemini)
       printf '%s\n' \
+        ".gemini/settings.json" \
         ".gemini/google_accounts.json" \
         ".gemini/state.json" \
-        ".gemini/installation_id"
+        ".gemini/installation_id" \
+        ".config/gcloud/application_default_credentials.json"
       ;;
     *) return 1 ;;
   esac
@@ -602,14 +604,18 @@ select_concept_figure_backend() {
   CONCEPT_FIGURE_SEED_AGENT_AUTH=1
   if concept_figure_secret_available \
     OPENAI_API_KEY "${PAPER_OPENAI_API_KEY_AVAILABLE:-false}"; then
-    CONCEPT_FIGURE_BACKEND_FLAGS="--enhance-model gpt-image-2 --audit-vlm gpt-5.5 --unit-test-vlm openai-single"
+    CONCEPT_FIGURE_BACKEND_FLAGS="--enhance-model gpt-image-2.5-sunburst --audit-vlm gpt-6-astra --unit-test-vlm openai-single"
     add_concept_figure_secret_key "OPENAI_API_KEY"
     concept_figure_log "using OpenAI for concept-figure enhancement and audits"
   elif concept_figure_secret_available \
-    GEMINI_API_KEY "${PAPER_GEMINI_API_KEY_AVAILABLE:-false}"; then
-    CONCEPT_FIGURE_BACKEND_FLAGS="--enhance-model nanobanana-pro --audit-vlm gemini-3.1-pro --unit-test-vlm gemini-single"
+    GEMINI_API_KEY "${PAPER_GEMINI_API_KEY_AVAILABLE:-false}" \
+    || { [ -f "${CONTAINER_AUTH_ROOT:-$HOME}/.config/gcloud/application_default_credentials.json" ] && concept_figure_secret_available GOOGLE_CLOUD_PROJECT "false"; }; then
+    CONCEPT_FIGURE_BACKEND_FLAGS="--enhance-model gemini-nano-banana-2.1 --audit-vlm gemini-4-neon --unit-test-vlm gemini-single"
     add_concept_figure_secret_key "GEMINI_API_KEY"
-    concept_figure_log "OPENAI_API_KEY unavailable; using Gemini for concept-figure enhancement and audits"
+    add_concept_figure_runtime_key "GOOGLE_CLOUD_PROJECT"
+    add_concept_figure_runtime_key "GOOGLE_CLOUD_LOCATION"
+    add_concept_figure_runtime_key "GOOGLE_GENAI_USE_VERTEXAI"
+    concept_figure_log "OPENAI_API_KEY unavailable; using Gemini/Vertex AI for concept-figure enhancement and audits"
   else
     CONCEPT_FIGURE_BACKEND_FLAGS="--skip-enhance --panel-inspects 0"
     concept_figure_log "no concept-figure VLM key available; using deterministic export (--skip-enhance)"
@@ -634,7 +640,12 @@ select_concept_figure_backend() {
       add_concept_figure_secret_key "CODEX_API_KEY"
       add_concept_figure_secret_key "OPENAI_API_KEY"
       ;;
-    gemini) add_concept_figure_secret_key "GEMINI_API_KEY" ;;
+    gemini)
+      add_concept_figure_secret_key "GEMINI_API_KEY"
+      add_concept_figure_runtime_key "GOOGLE_CLOUD_PROJECT"
+      add_concept_figure_runtime_key "GOOGLE_CLOUD_LOCATION"
+      add_concept_figure_runtime_key "GOOGLE_GENAI_USE_VERTEXAI"
+      ;;
     opencode)
       CONCEPT_FIGURE_SEED_AGENT_AUTH=0
       case "$(concept_figure_setting PAPER_CONCEPT_FIGURE_AGENT_PROVIDER)" in
@@ -672,7 +683,7 @@ select_concept_figure_backend() {
 concept_figure_default_model() {
   case "$1" in
     claude) printf 'claude-opus-5-5' ;;
-    gemini) printf 'gemini-3.1-pro-preview' ;;
+    gemini) printf 'gemini-4-neon' ;;
     *) printf '' ;;
   esac
 }

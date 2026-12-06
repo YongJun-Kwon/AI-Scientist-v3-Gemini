@@ -376,7 +376,7 @@ def test_catalog_models_and_agent_cli_image_pins() -> None:
     assert model["maxTokens"] == 128_000
     # catalog registers subscription gpt-5.6-sol
     [model] = json.loads(CATALOG.read_text(encoding="utf-8"))["providers"]["openai-codex"]["models"]
-    assert model["id"] == "gpt-5.6-sol"
+    assert model["id"] == "gpt-6.2-astra"
     assert model["api"] == "openai-codex-responses"
     assert model["baseUrl"] == "https://chatgpt.com/backend-api"
     assert model["reasoning"] is True

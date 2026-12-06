@@ -165,8 +165,8 @@ def test_load_pipeline_config_defaults_match_dataclass_and_yaml() -> None:
     assert cfg.logging.format == "human"
     assert cfg.logging.verbose is False
     assert cfg.logging.heartbeat_seconds == 60
-    assert cfg.agent.name == "claude"
-    assert cfg.agent.model is None
+    assert cfg.agent.name == "gemini"
+    assert cfg.agent.model == "gemini-4-neon"
     assert cfg.agent.profile is None
     assert cfg.agent.reasoning_effort is None
     assert cfg.ablations.num_replications == 5
@@ -592,7 +592,7 @@ EXACT_ERROR_CASES: list[tuple[str, Mapping[str, object], str]] = [
     ),
     (
         "profile-without-model",
-        {"agent.name": "codex", "agent.profile": "custom"},
+        {"agent.name": "codex", "agent.model": None, "agent.profile": "custom"},
         "agent.model is required when agent.profile is provided",
     ),
     (

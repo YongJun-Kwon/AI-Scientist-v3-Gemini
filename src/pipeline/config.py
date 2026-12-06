@@ -106,9 +106,9 @@ class TaskDraftingConfig:
 class PipelineAgentConfig:
     """Agent selection shared by every phase."""
 
-    name: str = field(default="claude", metadata={"help": f"Agent harness: {VALID_AGENTS}"})
+    name: str = field(default="gemini", metadata={"help": f"Agent harness: {VALID_AGENTS}"})
     model: Optional[str] = field(
-        default=None,
+        default="gemini-4-neon",
         metadata={"help": "Model name; null uses the harness's selected/configured default"},
     )
     profile: Optional[str] = field(

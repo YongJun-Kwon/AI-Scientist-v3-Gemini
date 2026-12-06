@@ -34,6 +34,10 @@ defaults:
   - preset: null
 
 # Where the orchestrator wants a different default than the stage itself.
+agent:
+  name: gemini
+  model: gemini-4-neon
+
 investigation:
   execution:
     max_idea_cycles: 3                # investigation default: 20

@@ -368,7 +368,7 @@ def test_dry_run_phase_selection_previews_commands(monkeypatch, caplog, capsys, 
     assert {record["source"] for record in records} == {"pipeline"}
     start_fields = records[0]["fields"]
     assert start_fields["investigation_selected"] is True
-    assert start_fields["agent.name"] == "claude"
+    assert start_fields["agent.name"] == "gemini"
     assert start_fields["execution.max_idea_cycles"] == 3
     assert start_fields["paths.results_dir"] == str(tmp_path / "json")
 
@@ -962,7 +962,7 @@ def test_legacy_run_task_layouts_are_reused_or_rejected(monkeypatch, tmp_path: P
         pytest.param("run_id=~", "generated-run", id="tilde"),
         pytest.param("run_id='abc'", "abc", id="quoted"),
         pytest.param("run_id=${oc.env:PIPELINE_RUN_ID}", "resolved-id", id="env_interpolation"),
-        pytest.param("run_id=${agent.name}", "claude", id="config_reference"),
+        pytest.param("run_id=${agent.name}", "gemini", id="config_reference"),
     ],
 )
 def test_run_id_override_is_resolved(monkeypatch, caplog, override: str, expected: str) -> None:
