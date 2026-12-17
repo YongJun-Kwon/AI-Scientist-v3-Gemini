@@ -26,6 +26,8 @@ Automated checks passed on the source revision. An end-to-end cloud run is not c
 
 See [MODIFICATIONS.md](MODIFICATIONS.md) for the changed files and [LICENSE](LICENSE) for the Apache 2.0 license.
 
+For a workflow that uses Claude Code as the primary research agent and Vertex AI for figure processing, see the [Claude Code adaptation](https://github.com/YongJun-Kwon/AI-Scientist-v3-claude-20261205).
+
 ### 원본(`SakanaAI/AI-Scientist-v3`) 대비 주요 차이점
 
 | 영역 | Sakana AI 원본 | 이 버전 | 주요 수정 파일 |
